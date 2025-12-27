@@ -32,6 +32,7 @@ function Ground() {
 
 function Cube({ data }: { data: CubeData }) {
   const size = 0.6;
+  const [hovered, setHovered] = useState(false);
 
   const [ref, api] = useBox(() => ({
     mass: 1,
@@ -50,9 +51,22 @@ function Cube({ data }: { data: CubeData }) {
   }, []);
 
   return (
-    <mesh ref={ref} castShadow>
+    <mesh
+      ref={ref}
+      castShadow
+      onPointerOver={(event) => {
+        event.stopPropagation();
+        document.body.style.cursor = 'pointer';
+        setHovered(true);
+      }}
+      onPointerOut={(event) => {
+        event.stopPropagation();
+        document.body.style.cursor = 'auto';
+        setHovered(false);
+      }}
+    >
       <boxGeometry args={[size, size, size]} />
-      <meshStandardMaterial color={data.color} />
+      <meshStandardMaterial color={hovered ? '#0000ff' : data.color} />
     </mesh>
   );
 }
